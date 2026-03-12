@@ -1,36 +1,229 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlagForge
 
-## Getting Started
+FlagForge é uma aplicação web que simula uma **plataforma de
+gerenciamento de Feature Flags**, inspirada em ferramentas como
+**LaunchDarkly, Statsig e Split**.
 
-First, run the development server:
+O sistema permite criar, configurar e testar regras de entrega de
+funcionalidades de forma controlada, simulando como plataformas modernas
+de **feature delivery** funcionam.
 
-```bash
+------------------------------------------------------------------------
+
+# Tecnologias utilizadas
+
+  Tecnologia     Uso
+  -------------- ----------------------------------
+  Next.js 14     Framework principal
+  React          Construção da interface
+  TypeScript     Tipagem e segurança
+  TailwindCSS    Estilização
+  Context API    Gerenciamento de estado
+  localStorage   Persistência de dados no cliente
+
+------------------------------------------------------------------------
+
+# Como executar o projeto
+
+## 1. Clonar o repositório
+
+git clone https://github.com/seu-usuario/switchboard.git
+
+## 2. Entrar na pasta do projeto
+
+cd switchboard
+
+## 3. Instalar dependências
+
+npm install
+
+## 4. Rodar a aplicação
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 5. Abrir no navegador
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+------------------------------------------------------------------------
 
-## Learn More
+# Funcionalidades
 
-To learn more about Next.js, take a look at the following resources:
+## Feature Flag Registry
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Página que lista todas as flags disponíveis.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Permite:
 
-## Deploy on Vercel
+-   visualizar flags
+-   buscar por nome
+-   filtrar por ambiente
+-   ativar/desativar flags
+-   acessar detalhes da flag
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Rota: /flags
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+------------------------------------------------------------------------
+
+## Criação de Feature Flags
+
+Usuários podem criar novas flags através de um drawer.
+
+Campos disponíveis:
+
+-   name
+-   key
+-   description
+-   owner
+-   type
+-   environment
+
+Tipos suportados:
+
+-   boolean → flag simples ON/OFF
+-   variant → rollout com múltiplas variantes
+-   json → payload customizado
+
+------------------------------------------------------------------------
+
+## Página de detalhes da flag
+
+Rota: /flags/\[id\]
+
+Contém três abas:
+
+### Overview
+
+Exibe:
+
+-   key
+-   tipo
+-   owner
+-   status
+-   métricas da flag
+
+Inclui também:
+
+-   gráfico de volume de avaliações
+-   taxa de entrega
+-   taxa de erro
+-   rollbacks recentes
+
+------------------------------------------------------------------------
+
+### Targeting
+
+Permite visualizar e editar a regra de entrega da flag.
+
+Exemplo de regra:
+
+IF country = BR AND plan = PRO THEN deliver flag
+
+O editor permite:
+
+-   alterar operador lógico (AND / OR)
+-   adicionar ou remover condições
+-   configurar rollout de variantes
+
+------------------------------------------------------------------------
+
+### Audit Log
+
+Exibe histórico simplificado de eventos da flag:
+
+-   criação
+-   alterações de targeting
+-   mudança de status
+
+------------------------------------------------------------------------
+
+## Flag Simulator
+
+Workspace para simular decisões da flag com base em atributos de
+usuário.
+
+Rota: /simulator
+
+Atributos disponíveis:
+
+-   userId
+-   country
+-   plan
+
+O sistema executa a regra da flag e retorna:
+
+-   variante entregue
+-   regra correspondente
+-   motivo da decisão
+-   payload da avaliação
+
+------------------------------------------------------------------------
+
+# Regra de negócio (Rule Engine)
+
+Cada flag possui uma ou mais regras de targeting.
+
+Uma regra é composta por:
+
+ConditionGroup ├ operator (AND \| OR) └ conditions
+
+Exemplo:
+
+{ operator: "AND", conditions: \[ { field: "country", operator:
+"equals", value: "BR" }, { field: "plan", operator: "equals", value:
+"PRO" } \] }
+
+Fluxo de decisão:
+
+User attributes ↓ Rule evaluation ↓ Match targeting rule ↓ Apply rollout
+distribution ↓ Return variant decision
+
+Se nenhuma regra corresponder, a flag retorna OFF.
+
+------------------------------------------------------------------------
+
+# Persistência
+
+O estado da aplicação é armazenado em:
+
+localStorage
+
+Isso permite persistir:
+
+-   flags criadas
+-   regras editadas
+-   status das flags
+
+Mesmo após recarregar a página.
+
+------------------------------------------------------------------------
+
+# Métricas simuladas
+
+Cada flag possui métricas mockadas para simular um ambiente de produção.
+
+Incluem:
+
+-   total evaluations
+-   delivery rate
+-   evaluation errors
+-   safety rollbacks
+-   gráfico de volume diário
+
+------------------------------------------------------------------------
+
+# Objetivo do projeto
+
+Demonstrar conhecimentos em:
+
+-   arquitetura frontend modular
+-   modelagem de regras de negócio
+-   design de sistemas de feature delivery
+-   gerenciamento de estado complexo
+-   construção de interfaces SaaS
+
+------------------------------------------------------------------------
+
+# Licença
+
+MIT
