@@ -12,14 +12,12 @@ de **feature delivery** funcionam.
 
 # Tecnologias utilizadas
 
-  Tecnologia     Uso
-  -------------- ----------------------------------
-  Next.js 14     Framework principal
-  React          Construção da interface
-  TypeScript     Tipagem e segurança
-  TailwindCSS    Estilização
-  Context API    Gerenciamento de estado
-  localStorage   Persistência de dados no cliente
+  - Next.js 14 
+  - React
+  - TypeScript
+  - TailwindCSS
+  - Context API
+  - localStorage
 
 ------------------------------------------------------------------------
 
